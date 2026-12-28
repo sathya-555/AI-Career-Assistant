@@ -65,7 +65,7 @@ function App() {
     setResult('AI is processing your request...')
 
     try {
-      const response = await fetch('/api/ai', {
+      const response = await fetch('https://careerai-backend-kjg4.onrender.com/api/ai', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
