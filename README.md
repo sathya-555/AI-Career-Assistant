@@ -1,28 +1,52 @@
-# CareerAI – AI-Powered Career Assistant
+# AI Career Assistant
 
-CareerAI is an AI-powered web application designed to help students and job seekers with resume improvement, job matching, interview preparation, and job application tracking.
+An AI-powered web application designed to help students and job seekers improve their career preparation using Generative AI.
+
+## Live Demo
+https://ai-career-assistant-wine.vercel.app
+
+## GitHub Repository
+https://github.com/sathya-555/AI-Career-Assistant
 
 ## Features
 
-- **AI Resume Analyzer:** Reviews resume content and provides suggestions for improvement.
-- **AI Job Matcher:** Compares resume skills with job descriptions and estimates a match percentage.
-- **Interview Preparation:** Generates interview questions, sample answers, and preparation tips.
-- **Application Tracker:** Helps users add, update, and delete job applications. Application data is saved in browser local storage.
+- **Resume Analyzer:** Analyze resume content and generate AI-based feedback.
+- **Job Matcher:** Compare resume information with job descriptions.
+- **Interview Prep:** Generate interview preparation questions using AI.
+- **Application Tracker:** Track job applications and manage application statuses.
 
-## Tech Stack
+## Technology Stack
 
+**Frontend**
 - React
 - TypeScript
 - Vite
 - Tailwind CSS
-- Node.js and Express
-- Google Gemini API
 - Recharts
-- React Markdown
+
+**Backend**
+- Node.js
+- Express.js
+- Google Gemini API
+
+**Testing**
 - Vitest
 - React Testing Library
 
-## Project Setup
+**Deployment**
+- Frontend: Vercel
+- Backend: Render
+- Version Control: GitHub
+
+## Project Architecture
+
+1. User interacts with the React frontend.
+2. Frontend sends requests to the Express backend.
+3. Backend communicates with Google Gemini API.
+4. AI-generated responses are returned to the frontend.
+5. Results are displayed to the user.
+
+## Installation and Setup
 
 ### 1. Clone the repository
 
@@ -45,81 +69,48 @@ Create a `.env` file in the project root:
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Keep API keys private. Do not commit `.env` to GitHub.
+Keep API keys private. Never upload `.env` to GitHub.
 
-### 4. Start the backend
+### 4. Run the application
+
+Start the backend:
 
 ```bash
 npm run server
 ```
 
-### 5. Start the frontend
-
-Open another terminal:
+Start the frontend in another terminal:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL shown in the terminal.
-
-## AI Integration
-
-CareerAI uses the Google Gemini API through an Express backend.
-
-The frontend sends user input to the `/api/ai` endpoint. The backend processes the request using Gemini and returns the generated response.
-
-The API key is stored in an environment variable and is not exposed in frontend code.
-
 ## Testing
 
-Run the test suite:
-
-```bash
-npm run test
-```
-
-Run coverage:
-
-```bash
-npm run test:coverage
-```
-
-### Current Test Coverage
-
-| Metric | Coverage |
-|---|---:|
-| Statements | 56.94% |
-| Branches | 51.06% |
-| Functions | 66.66% |
-| Lines | 55.71% |
-
-Seven component tests cover dashboard rendering, navigation, and application tracking.
+- Automated tests using Vitest and React Testing Library.
+- 7 tests passed in the recorded test run.
+- Recorded component coverage: 56.94% statements and 55.71% lines.
 
 ## Performance and Accessibility
 
-Production Lighthouse results:
+Recorded Lighthouse production-preview results:
 
 - Performance: 97/100
 - Accessibility: 100/100
 
-The application was tested using the production preview build.
+These are previous production-preview measurements, not a new audit of the deployed Vercel URL.
 
-## Limitations
+## Future Enhancements
 
-- AI responses depend on Gemini API availability.
-- AI features require a valid API key and a running backend.
-- Application tracking data is stored locally in the browser.
-- Job matching percentages are estimates, not guaranteed hiring outcomes.
+- User authentication and profiles.
+- Resume PDF export.
+- More advanced job recommendation features.
+- Additional interview question categories.
+- Improved application analytics.
 
-## Future Improvements
+## Developer
 
-- User authentication and cloud-based application storage.
-- Resume PDF upload and parsing.
-- More advanced job recommendations.
-- Additional automated integration and end-to-end tests.
+**Sathya C**  
+B.Tech (Hons.) Artificial Intelligence and Data Science  
+St. Joseph's College of Engineering and Technology, Thanjavur
 
-## Author
-
-Sathya C  
-B.Tech Artificial Intelligence and Data Science
