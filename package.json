@@ -3,18 +3,17 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-
-"scripts": {
-  "dev": "vite",
-  "server": "node server.js",
-  "build": "tsc -b && vite build",
-  "preview": "vite preview",
-  "test": "vitest run",
-  "test:coverage": "vitest run --coverage"
-},
-
+  "scripts": {
+    "dev": "vite",
+    "server": "node server.js",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
   "dependencies": {
     "@google/genai": "^1.0.0",
+    "cors": "^2.8.6",
     "dotenv": "^16.0.0",
     "express": "^4.21.0",
     "react": "^19.0.0",
