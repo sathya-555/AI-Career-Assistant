@@ -1,0 +1,53 @@
+
+import express from 'express'
+import dotenv from 'dotenv'
+import { GoogleGenAI } from '@google/genai'
+
+dotenv.config()
+
+const app = express()
+app.use(express.json({ limit: '2mb' }))
+
+if (!process.env.GEMINI_API_KEY) {
+  console.error('GEMINI_API_KEY missing in .env')
+  process.exit(1)
+}
+
+const ai = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+})
+
+app.post('/api/ai', async (req, res) => {
+  console.log('AI request received:', req.body?.task)
+
+  try {
+    const { task, content } = req.body
+
+    if (!task || !content || typeof content !== 'string') {
+      return res.status(400).json({
+        error: 'Please provide required information.',
+      })
+    }
+
+    const response = await ai.models.generateContent({
+      model: 'gemini-3.5-flash-lite',
+      contents: `${task}\n\n${content}`,
+    })
+
+    console.log('Gemini response received')
+
+    return res.status(200).json({
+      result: response.text || 'No response generated.',
+    })
+  } catch (error) {
+    console.error('AI ERROR:', error)
+
+    return res.status(500).json({
+      error: error.message || 'Gemini API request failed.',
+    })
+  }
+})
+
+app.listen(3001, () => {
+  console.log('AI server running on port 3001')
+})
